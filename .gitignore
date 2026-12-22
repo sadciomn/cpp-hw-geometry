@@ -1,0 +1,17 @@
+# CMake build output
+/build/
+/build-asan/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/CTestTestfile.cmake
+/cmake_install.cmake
+/compile_commands.json
+/Testing/
+
+# Local editor settings
+/.vscode/
+
+# Local checklist
+/CHECKLIST.md
+/checklist.sh
