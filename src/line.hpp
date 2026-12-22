@@ -10,6 +10,16 @@ class Line
     Line(const Point& a, const Point& b);
     Line(double slope, double intercept);
     Line(const Point& point, double slope);
+
+  private:
+    Line(long double normalX, long double normalY, const Point& point);
+
+    friend bool operator==(const Line& lhs, const Line& rhs);
+    friend double Distance(const Point& point, const Line& line);
+
+    double a;
+    double b;
+    double c;
 };
 
 
