@@ -10,7 +10,7 @@ class Ellipse : public Shape
   public:
     // Constructors
 
-    Ellipse(const Point& firstFocus, const Point& secondFocus, double distanceSum);
+    Ellipse(const Point& first_focus, const Point& second_focus, double distance_sum);
 
 
     // Ellipse properties

@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <stdexcept>
 
+
 // Constructors
 
 Rectangle::Rectangle(const Point& a, const Point& c, double ratio)
@@ -12,12 +13,5 @@ Rectangle::Rectangle(const Point& a, const Point& c, double ratio)
 
 // Center and diagonals
 
-Point Rectangle::Center() const
-{
-    throw std::logic_error("TODO: Rectangle::Center");
-}
-
-std::pair<Line, Line> Rectangle::Diagonals() const
-{
-    throw std::logic_error("TODO: Rectangle::Diagonals");
-}
+Point Rectangle::Center() const { throw std::logic_error("TODO: Rectangle::Center"); }
+std::pair<Line, Line> Rectangle::Diagonals() const { throw std::logic_error("TODO: Rectangle::Diagonals"); }

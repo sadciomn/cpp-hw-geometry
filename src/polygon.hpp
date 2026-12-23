@@ -1,8 +1,8 @@
 #pragma once
 
-#include "shape.hpp"
-#include "point.hpp"
 #include "line.hpp"
+#include "point.hpp"
+#include "shape.hpp"
 #include <cstddef>
 #include <initializer_list>
 #include <vector>
@@ -48,4 +48,7 @@ class Polygon : public Shape
     void Reflect(const Point& center) override;
     void Reflect(const Line& axis) override;
     void Scale(const Point& center, double coefficient) override;
+
+  private:
+    std::vector<Point> vertices_;
 };

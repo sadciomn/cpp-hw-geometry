@@ -7,19 +7,19 @@ class Line
   public:
     // Constructors
 
-    Line(const Point& a, const Point& b);
+    Line(const Point& from, const Point& to);
     Line(double slope, double intercept);
     Line(const Point& point, double slope);
 
   private:
-    Line(long double normalX, long double normalY, const Point& point);
+    Line(long double normal_x, long double normal_y, const Point& point);
 
     friend bool operator==(const Line& lhs, const Line& rhs);
     friend double Distance(const Point& point, const Line& line);
 
-    double a;
-    double b;
-    double c;
+    double a_;
+    double b_;
+    double c_;
 };
 
 
