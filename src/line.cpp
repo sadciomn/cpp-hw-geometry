@@ -35,6 +35,15 @@ Line::Line(long double normal_x, long double normal_y, const Point& point)
 }
 
 
+// Reflection
+
+Point Line::ReflectedPoint(const Point& point) const
+{
+    const double signed_distance = a_ * point.x + b_ * point.y + c_;
+    return Point(point.x - 2 * signed_distance * a_, point.y - 2 * signed_distance * b_);
+}
+
+
 // Line comparisons
 
 bool operator==(const Line& lhs, const Line& rhs)

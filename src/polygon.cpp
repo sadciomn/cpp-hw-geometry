@@ -2,7 +2,7 @@
 #include "vector.hpp"
 #include <algorithm>
 #include <cmath>
-#include <stdexcept>
+#include <numbers>
 
 // Constructors
 
@@ -83,6 +83,7 @@ double Polygon::Area() const
 
 bool Polygon::operator==(const Shape& another) const
 {
+    constexpr double eps = 1e-9;
     const Polygon* other = dynamic_cast<const Polygon*>(&another);
     const std::size_t count = VerticesCount();
     if (other == nullptr || other->VerticesCount() != count)
@@ -96,7 +97,7 @@ bool Polygon::operator==(const Shape& another) const
 
     const std::vector<Point>& points = other->GetVertices();
     std::size_t start = 0;
-    while (start < count && points[start] != vertices_[0])
+    while (start < count && Distance(points[start], vertices_[0]) > eps)
     {
         ++start;
     }
@@ -109,11 +110,11 @@ bool Polygon::operator==(const Shape& another) const
     bool backward = true;
     for (std::size_t i = 1; i < count; ++i)
     {
-        if (vertices_[i] != points[(start + i) % count])
+        if (Distance(vertices_[i], points[(start + i) % count]) > eps)
         {
             forward = false;
         }
-        if (vertices_[i] != points[(start + count - i) % count])
+        if (Distance(vertices_[i], points[(start + count - i) % count]) > eps)
         {
             backward = false;
         }
@@ -236,12 +237,79 @@ bool Polygon::IsSimilarTo(const Shape& another) const { return match_polygons(*t
 
 // Point containment
 
-bool Polygon::ContainsPoint(const Point& point) const { throw std::logic_error("TODO: Polygon::ContainsPoint"); }
+bool Polygon::ContainsPoint(const Point& point) const
+{
+    constexpr double eps = 1e-9;
+    bool inside = false;
+
+    const std::size_t count = VerticesCount();
+
+    for (std::size_t i = 0; i < count; ++i)
+    {
+        const Point& a = vertices_[i];
+        const Point& b = vertices_[(i + 1) % count];
+
+        const Vector ab(a, b);
+        const Vector ap(a, point);
+        const Vector bp(b, point);
+
+        const double cross = CrossProduct(ab, ap);
+
+        if (Distance(a, point) <= eps)
+        {
+            return true;
+        }
+
+        if (std::abs(cross) <= eps * Distance(a, b) && DotProduct(ap, bp) <= 0)
+        {
+            return true;
+        }
+
+        if ((a.y > point.y) != (b.y > point.y))
+        {
+            if ((cross > 0) == (ab.y > 0))
+            {
+                inside = !inside;
+            }
+        }
+    }
+
+    return inside;
+}
 
 
 // Transformations
 
-void Polygon::Rotate(const Point& center, double angle) { throw std::logic_error("TODO: Polygon::Rotate"); }
-void Polygon::Reflect(const Point& center) { throw std::logic_error("TODO: Polygon::Reflect"); }
-void Polygon::Reflect(const Line& axis) { throw std::logic_error("TODO: Polygon::Reflect"); }
-void Polygon::Scale(const Point& center, double coefficient) { throw std::logic_error("TODO: Polygon::Scale"); }
+void Polygon::Rotate(const Point& center, double angle)
+{
+    const double radians = angle * std::numbers::pi / 180.0;
+    const double cos = std::cos(radians);
+    const double sin = std::sin(radians);
+
+    for (Point& point : vertices_)
+    {
+        const Vector offset(center, point);
+        point.x = center.x + offset.x * cos - offset.y * sin;
+        point.y = center.y + offset.x * sin + offset.y * cos;
+    }
+}
+
+void Polygon::Reflect(const Point& center) { Scale(center, -1.0); }
+
+void Polygon::Reflect(const Line& axis)
+{
+    for (Point& point : vertices_)
+    {
+        point = axis.ReflectedPoint(point);
+    }
+}
+
+void Polygon::Scale(const Point& center, double coefficient)
+{
+    for (Point& point : vertices_)
+    {
+        const Vector offset(center, point);
+        point.x = center.x + coefficient * offset.x;
+        point.y = center.y + coefficient * offset.y;
+    }
+}

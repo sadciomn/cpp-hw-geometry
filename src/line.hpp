@@ -11,6 +11,8 @@ class Line
     Line(double slope, double intercept);
     Line(const Point& point, double slope);
 
+    Point ReflectedPoint(const Point& point) const;
+
   private:
     Line(long double normal_x, long double normal_y, const Point& point);
 
