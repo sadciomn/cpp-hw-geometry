@@ -7,6 +7,7 @@ struct Point
 
     // Constructors
 
+    Point();
     Point(double x, double y);
 };
 

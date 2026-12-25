@@ -4,6 +4,7 @@
 
 // Constructors
 
+Point::Point() : Point(0, 0) {}
 Point::Point(double x, double y) : x(x), y(y) {}
 
 
