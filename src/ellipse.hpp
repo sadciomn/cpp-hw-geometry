@@ -3,6 +3,8 @@
 #include "line.hpp"
 #include "point.hpp"
 #include "shape.hpp"
+#include "vector.hpp"
+#include <cmath>
 #include <utility>
 
 class Ellipse : public Shape
@@ -45,4 +47,9 @@ class Ellipse : public Shape
     void Reflect(const Point& center) override;
     void Reflect(const Line& axis) override;
     void Scale(const Point& center, double coefficient) override;
+
+  private:
+    Point first_focus;
+    Point second_focus;
+    double distance_sum;
 };
