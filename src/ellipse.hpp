@@ -51,5 +51,7 @@ class Ellipse : public Shape
   private:
     Point first_focus;
     Point second_focus;
+
+  protected:
     double distance_sum;
 };
